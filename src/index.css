@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', 'JetBrains Mono', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #00d4ff transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(30, 45, 74, 0.3);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #00d4ff;
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #00b8e6;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary, #060b14);
+  color: var(--text-primary, #e0e8f0);
+}
+
+:root {
+  --bg-primary: #060b14;
+  --bg-secondary: #0a0f1a;
+  --bg-card: #0d1421;
+  --bg-input: #0a0f1a;
+  --bg-hover: #121a2b;
+  --bg-active: #1a2540;
+  --text-primary: #e0e8f0;
+  --text-secondary: #8899aa;
+  --text-muted: #4a6a8a;
+  --text-accent: #00d4ff;
+  --text-success: #00ff88;
+  --text-warning: #ff9800;
+  --text-danger: #f87171;
+  --border-color: #1e2d4a;
+  --border-hover: #2a3f66;
+  --table-border: rgba(30, 45, 74, 0.15);
+  --accent-color: #00d4ff;
+  --accent-secondary: #00ff88;
+  --accent-border: rgba(0, 212, 255, 0.15);
+}
+
+/* 暗色主题下让原生 datetime-local 输入框（含日历图标）可见 */
+[data-theme="dark"] input[type="datetime-local"],
+[data-theme="ocean"] input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-input: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --bg-active: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-accent: #0ea5e9;
+  --text-success: #16a34a;
+  --text-warning: #d97706;
+  --text-danger: #dc2626;
+  --border-color: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --table-border: #e2e8f0;
+  --accent-color: #0ea5e9;
+  --accent-secondary: #10b981;
+  --accent-border: rgba(14, 165, 233, 0.25);
+}
+
+[data-theme="ocean"] {
+  --bg-primary: #031525;
+  --bg-secondary: #06182a;
+  --bg-card: #0a1f35;
+  --bg-input: #06182a;
+  --bg-hover: #0c2a4a;
+  --bg-active: #113a63;
+  --text-primary: #e0f2fe;
+  --text-secondary: #7dd3fc;
+  --text-muted: #38bdf8;
+  --text-accent: #38bdf8;
+  --text-success: #22d3ee;
+  --text-warning: #fbbf24;
+  --text-danger: #f87171;
+  --border-color: #0c4a6e;
+  --border-hover: #155e85;
+  --table-border: rgba(12, 74, 110, 0.15);
+  --accent-color: #38bdf8;
+  --accent-secondary: #22d3ee;
+  --accent-border: rgba(56, 189, 248, 0.15);
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes topology-flow {
+  to { stroke-dashoffset: -30; }
+}
+
+@keyframes topology-flow-alert {
+  to { stroke-dashoffset: -12; }
+}
+
+@keyframes topology-flow-long {
+  to { stroke-dashoffset: -38; }
+}
+
+@keyframes topology-dot-move {
+  to { offset-distance: 100%; }
+}
+
+@keyframes wave-flow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.wave-flow {
+  animation: wave-flow 2s linear infinite;
+}
+
+.topology-flow {
+  animation: topology-flow 0.8s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.topology-flow-alert {
+  animation: topology-flow-alert 0.5s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.topology-flow-long {
+  animation: topology-flow-long 1s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.topology-dot {
+  animation: topology-dot-move 3s linear infinite alternate;
+}
+
+@keyframes port-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
