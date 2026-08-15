@@ -53,7 +53,7 @@ AIOps 是一款面向运维团队的智能化监控管理平台，深度集成 Z
 ### 1. 克隆项目
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/sky857160/aiops.git
 cd aiops
 ```
 
